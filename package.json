@@ -1,0 +1,37 @@
+{
+  "name": "square",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "tauri": "tauri",
+    "check": "svelte-check",
+    "release": "npm run build && cargo build --manifest-path src-tauri/Cargo.toml --release --locked && node package-release.cjs",
+    "installer": "powershell.exe -NoProfile -File installer.ps1"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5",
+    "@lucide/svelte": "^1.96.0",
+    "@phosphor-icons/core": "^2.1.1",
+    "@tauri-apps/api": "^2",
+    "firebase": "^13.5.1",
+    "markdown-it": "^15.2.2",
+    "peerjs": "^1.5.5",
+    "qrcode": "^1.5.4",
+    "svelte": "^5"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^6",
+    "@tauri-apps/cli": "^2",
+    "minecraft-data": "^3.120.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^4.2.0",
+    "simple-icons": "^11.15.0",
+    "svelte-check": "^4",
+    "typescript": "^5",
+    "vite": "^7"
+  }
+}

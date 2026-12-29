@@ -1,0 +1,93 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    function me() { return request.auth.uid; }
+    function signed() { return request.auth != null; }
+    function validUid(uid) { return uid is string && uid.matches('[a-zA-Z0-9_-]{1,128}'); }
+    function profile(uid) { return /databases/$(database)/documents/squareProfiles/$(uid); }
+    function handle(name) { return /databases/$(database)/documents/squareHandles/$(name); }
+    function validHandle(name) { return name is string && name.matches('[a-z0-9_]{3,24}'); }
+    function validProfile(d) {
+      return d.keys().hasOnly(['handle','name','photo']) && validHandle(d.handle)
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 28
+        && d.photo is string && d.photo.size() <= 24000
+        && (d.photo == '' || d.photo.matches('data:image/webp;base64,[A-Za-z0-9+/]+=*'));
+    }
+    match /squareHandles/{name} {
+      allow get: if signed();
+      allow create: if signed() && validHandle(name) && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == me() && getAfter(profile(me())).data.handle == name;
+    }
+    match /squareProfiles/{uid} {
+      allow get: if signed();
+      allow create: if signed() && uid == me() && validUid(uid) && validProfile(request.resource.data)
+        && getAfter(handle(request.resource.data.handle)).data.uid == uid;
+      allow update: if signed() && uid == me() && validProfile(request.resource.data)
+        && request.resource.data.handle == resource.data.handle;
+    }
+    function pair(a,b) { return a < b ? a + ':' + b : b + ':' + a; }
+    function friends(a,b) {
+      let key = pair(a,b);
+      return get(/databases/$(database)/documents/squareFriends/$(key)).data.accepted;
+    }
+    function requestOk(key,d) {
+      return d.keys().hasOnly(['members','accepted']) && d.members is list && d.members.size() == 2
+        && d.members[0] == me() && validUid(d.members[1]) && d.members[1] != me()
+        && key == pair(me(),d.members[1]) && d.accepted == false
+        && exists(profile(me())) && exists(profile(d.members[1]));
+    }
+    match /squareFriends/{key} {
+      allow read, delete: if signed() && me() in resource.data.members;
+      allow create: if signed() && requestOk(key,request.resource.data);
+      allow update: if signed() && resource.data.members[1] == me() && resource.data.accepted == false
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['accepted'])
+        && request.resource.data.accepted == true;
+    }
+    function groupChange(old,d) {
+      let target = d.change;
+      let adding = !(target in old.members);
+      return d.diff(old).affectedKeys().hasOnly(['members','change'])
+        && validUid(target) && target != old.owner && d.members is list
+        && (adding
+          ? (me() == old.owner && old.members.size() < 6
+            && d.members == old.members.concat([target]) && friends(me(),target))
+          : ((me() == old.owner || me() == target) && d.members == old.members.removeAll([target])));
+    }
+    match /squareParties/{key} {
+      allow read: if signed() && me() in resource.data.members;
+      allow create: if signed() && key.matches('[A-Za-z0-9]{20}') && exists(profile(me()))
+        && request.resource.data.keys().hasOnly(['owner','name','members'])
+        && request.resource.data.owner == me() && request.resource.data.members == [me()]
+        && request.resource.data.name is string && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 44;
+      allow update: if signed() && groupChange(resource.data,request.resource.data);
+    }
+    function participant(kind,key) {
+      let room = get(/databases/$(database)/documents/$(kind)/$(key)).data;
+      return me() in room.members && (kind == 'squareParties' || (kind == 'squareFriends' && room.accepted));
+    }
+    function member(kind,key) {
+      return signed() && kind in ['squareFriends','squareParties'] && participant(kind,key);
+    }
+    match /{kind}/{key}/messages/{mid} {
+      allow read: if member(kind,key);
+      allow create: if member(kind,key) && request.resource.data.keys().hasOnly(['sender','text','at'])
+        && request.resource.data.sender == me() && request.resource.data.at == request.time
+        && request.resource.data.text is string && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 2000;
+    }
+    match /{kind}/{key}/calls/{uid} {
+      allow read: if member(kind,key);
+      allow create,update: if member(kind,key) && uid == me()
+        && request.resource.data.keys().hasOnly(['peer','at','muted','sharing'])
+        && request.resource.data.peer.matches('sq-[0-9a-f-]{36}') && request.resource.data.at == request.time
+        && request.resource.data.muted is bool && request.resource.data.sharing is bool;
+      allow delete: if signed() && kind in ['squareFriends','squareParties']
+        && (uid == me() || (kind == 'squareParties'
+          && get(/databases/$(database)/documents/squareParties/$(key)).data.owner == me()));
+    }
+  }
+}

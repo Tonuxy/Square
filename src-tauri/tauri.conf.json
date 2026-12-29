@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Square",
+  "version": "2.0.0",
+  "identifier": "app.square.launcher",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Square",
+        "width": 1270,
+        "height": 820,
+        "minWidth": 820,
+        "minHeight": 550,
+        "decorations": false,
+        "visible": false,
+        "center": true,
+        "backgroundColor": "#111216",
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://0.peerjs.com wss://0.peerjs.com; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-src 'none'; base-uri 'none'",
+      "capabilities": [
+        {
+          "identifier": "main",
+          "windows": [
+            "main",
+            "command",
+            "widgets",
+            "widget-*"
+          ],
+          "permissions": [
+            "core:event:default",
+            "core:window:allow-start-dragging",
+            "core:window:allow-toggle-maximize",
+            "core:window:allow-minimize",
+            "core:window:allow-close",
+            "core:window:allow-is-maximized",
+            "core:window:allow-is-minimized",
+            "core:window:allow-is-visible",
+            "core:window:allow-hide"
+          ]
+        }
+      ]
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ]
+  }
+}
+

@@ -1,0 +1,71 @@
+:root{--bar:rgba(34,36,44,.53);--layer:rgba(128,140,165,.13);--high:rgba(157,171,199,.21);--glass:rgba(26,28,36,.75);--edge:#ffffff12;--veil:rgba(12,13,18,.68)}
+:root.light{--bar:rgba(255,255,255,.52);--layer:rgba(125,142,171,.13);--high:rgba(111,128,160,.19);--glass:rgba(248,250,255,.79);--edge:#ffffff80;--veil:rgba(241,245,251,.7)}
+#app{isolation:isolate;position:relative;background:var(--bg)}
+.wall{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center}
+.wall:after{content:'';position:absolute;inset:0;background:var(--veil);backdrop-filter:blur(4px)}
+aside,.option,.switcher,.settings,.clip,.rows article,.search,.command,.work,.dropbox,.job,.meter,.table,.families>div{backdrop-filter:blur(20px) saturate(135%)}
+aside{background:var(--bar)}
+.shell.idle{visibility:hidden}
+.menu,.dialog,.toast,.options{background:var(--glass)!important;backdrop-filter:blur(34px) saturate(165%)!important;box-shadow:0 12px 30px #0002,inset 0 0 0 1px var(--edge)!important}
+.menu button,.members button{background:transparent!important;gap:12px;padding:0 12px;min-height:39px}
+.menu button:hover,.members button:hover{background:var(--high)!important}
+.menu{padding:6px;mask-image:none}
+.menu button svg,.tool svg,.side svg,.tool img{margin:0;align-self:center;display:block}
+.tool,.fav,.dots{align-items:center;justify-content:center;padding:0;line-height:1}
+svg{vertical-align:middle}
+.side{height:40px;margin-bottom:3px}
+.collection{margin-top:16px}
+.summon{height:40px;margin-left:-7px;color:var(--mute);font-size:13px;padding:0 13px}
+.summon svg,.record{color:var(--tone)}
+.shell header .windows{margin-left:auto}
+.shell .search{height:40px;box-shadow:none}
+.shortcut .actions{gap:4px;flex-shrink:0}
+.shortcut small{max-width:42ch}
+.shell .side{padding-inline:14px;gap:12px}
+.collapsed .side{padding:0;justify-content:center}
+.shell .option{padding:16px;margin-bottom:12px}.option button{flex-shrink:0}
+.shell .side svg,.collection svg,.tool svg{flex:none}
+input,textarea,select,[contenteditable=true],input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none!important;box-shadow:none!important;border:none!important}
+input:focus,textarea:focus{caret-color:var(--tone)}
+@media(max-width:1080px){.summon{margin:0}.shell header{gap:8px}.shell .search{width:clamp(170px,26vw,300px)}.shell .arrows{display:none}}
+@media(max-width:920px){.summon span{display:none}.summon{width:40px;padding:0}.shell header .windows .tool{width:36px}}
+.option b{display:flex;align-items:center;gap:10px}
+.daynight{position:relative;min-width:106px;height:40px;padding-left:44px;background:#34383e!important;box-shadow:inset 0 0 0 1px #fff1;color:#e5eaff!important;overflow:hidden}
+.daynight span{position:absolute;left:5px;width:30px;height:30px;border-radius:var(--radius);background:#565e67;color:#ecedff;display:grid;place-items:center;transition:transform 240ms ease-out}
+.light .daynight{background:#e4dac3!important;color:#684416!important;padding-left:12px;padding-right:44px}
+.light .daynight span{transform:translateX(66px) rotate(90deg);background:#faf6ef;color:#926a36}
+.command .hit{box-shadow:none}
+.hero,.art{backdrop-filter:none}
+.settings{background:transparent;backdrop-filter:none}
+input[type=range]{accent-color:var(--tone)}
+@media(max-width:980px){header{gap:4px}.arrows{display:none}}
+
+
+aside{box-shadow:inset -1px 0 var(--edge)}
+.widget,.option,.work,.meter,.table,.dropWidget,.search,.clip,.job{box-shadow:inset 0 1px var(--edge);background-image:linear-gradient(125deg,#ffffff06,transparent)}
+.menu{border-radius:14px;overflow:hidden auto;background:color-mix(in srgb,var(--glass) 86%,transparent)!important}
+.menu button{border-radius:8px;box-shadow:none}
+#app:has(.idle){background:var(--bg)}
+.shell.collapsed aside .side .label,.shell.collapsed .collection .label{display:none}
+.shell.collapsed aside .side{padding:0;justify-content:center}
+.shell.collapsed aside .collection{padding:0;justify-content:center}
+.shell.collapsed aside .collection .tool{margin:0}
+@media(max-width:980px){.shell .settings{gap:16px}}
+
+.shell header .summon{width:40px;height:40px;flex-shrink:0;padding:0;justify-content:center}
+.summon svg{color:var(--mute)}
+.summon:hover svg{color:var(--ink)}
+.colors .chip{margin-top:4px}
+#app input[type=range]{appearance:none;display:block;height:24px;padding:0;cursor:pointer;background:transparent;min-width:0;--fill:50%}
+#app input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:6px;background:linear-gradient(to right,var(--tone) var(--fill),var(--high) var(--fill))}
+#app input[type=range]::-webkit-slider-thumb{appearance:none;box-sizing:border-box;width:15px;height:15px;border-radius:50%;background:var(--tone);border:2px solid var(--bg);margin-top:-5px;transition:scale .15s}
+#app input[type=range]:is(:focus-visible,:hover)::-webkit-slider-thumb{scale:1.2}
+#app input[type=range]:active::-webkit-slider-thumb{scale:1.05}
+.option.guard button{min-width:92px;justify-content:center}.option.guard em{font-style:normal;font-size:12px;font-weight:620;color:var(--mute)}.option.guard em.on{color:var(--live)}
+.light .option.guard em.on{color:#1c7a41}
+.guide{width:min(560px,92%)}.guide p{margin:0;color:var(--mute);line-height:1.5;font-size:13px}.guide ol{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;gap:20px}
+.guide li{counter-increment:step;display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center}.guide li:before{content:counter(step);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--high);font-weight:650;font-size:13px;align-self:start}
+.guide li p{margin-top:4px}.guide li button{min-width:112px}.guide li button:not(.primary){background:var(--high)}.guide .end{display:flex;align-items:center}.guide .end span{margin-right:auto;color:var(--mute);font-size:13px}
+.party-return{height:40px;color:var(--tone);font-size:13px}
+main:has(.party) > section:first-child{padding-bottom:0}
+@media(max-width:1100px){.party-return span{display:none}.party-return{width:36px;padding:0}}

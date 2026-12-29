@@ -1,0 +1,52 @@
+name: Signed Windows release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.ref_name == github.event.repository.default_branch && github.event.repository.private
+    runs-on: [self-hosted, Windows, X64, square-private]
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check private runner inputs
+        shell: pwsh
+        env:
+          CERT_ID: ${{ secrets.SQUARE_SIGNING_THUMBPRINT }}
+        run: |
+          if (!$env:SQUARE_FERN_DIR -or !$env:CERT_ID) { throw 'Private Fern directory and signing certificate are required' }
+          if (!(Test-Path "Cert:\CurrentUser\My\$env:CERT_ID")) { throw 'Missing Windows signing identity' }
+      - name: Build and verify
+        shell: pwsh
+        run: |
+          npm.cmd ci
+          if ($LASTEXITCODE) { exit 1 }
+          pwsh -File tools/setup.ps1
+          if ($LASTEXITCODE) { exit 1 }
+          npm.cmd run check
+          if ($LASTEXITCODE) { exit 1 }
+          npm.cmd run release
+          if ($LASTEXITCODE) { exit 1 }
+          cargo test --locked --release --manifest-path src-tauri/Cargo.toml
+      - name: Sign Square and package local converters
+        shell: pwsh
+        env:
+          CERT_ID: ${{ secrets.SQUARE_SIGNING_THUMBPRINT }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          signtool.exe sign /sha1 $env:CERT_ID /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 Square.exe
+          if ($LASTEXITCODE) { exit 1 }
+          signtool.exe verify /pa Square.exe
+          if ($LASTEXITCODE) { exit 1 }
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          Compress-Archive -Path Square.exe,tools,README.md -DestinationPath Square-Windows.zip
+          gh release create "v$version-$env:GITHUB_RUN_NUMBER.$env:GITHUB_RUN_ATTEMPT" Square-Windows.zip --target $env:GITHUB_SHA --generate-notes
+      - name: Clear private compiler intermediates
+        if: always()
+        shell: pwsh
+        run: cargo clean --manifest-path src-tauri/Cargo.toml -p square --release
+

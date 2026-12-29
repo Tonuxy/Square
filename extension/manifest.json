@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Square Download Guard",
+  "description": "Asks before a program, installer or script is downloaded. Works on this PC only and sends nothing.",
+  "version": "2.0.1",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvrM/r2dQD4rbDLvVz+NJuZnxqJCqU1G/u7Z9tmh7k96/rlJkdP2t5b/hkNUVRVDBTtSv87M/p1kf9bC1GpifM9B0fBLnFdd6wQ0vjRU4/komEeVuylVgJAXFQRPf8QepbgjO8Xg4+HduNr/d/qlvaMWBCZpJnXDwqnfOTd9E4s7zI4lqGG4bPeNjELb/eSGRXNSUIGqn7zx/JIepojI+f64IaRzbKEKpDcu9EVR9Ul247yIrN9JkXoHeOlTp/LnH/5bLaDDD4GLIa4gJwP/DPHqBjveixf4mGq+jvwXRdfi9YEqfGL5wpfHel5dCORQVoxssbd/lG4dnPxFkR9dAlwIDAQAB",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "32": "icons/32.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "32": "icons/32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "downloads",
+    "nativeMessaging",
+    "storage",
+    "alarms"
+  ],
+  "incognito": "spanning"
+}

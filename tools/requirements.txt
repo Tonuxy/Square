@@ -1,0 +1,8 @@
+litemapy==0.11.0b0
+gguf==0.19.0
+numpy==2.5.5
+python-docx==1.2.0
+reportlab==5.2.0
+markdown-it-py==4.4.0
+Pillow==13.0.0
+

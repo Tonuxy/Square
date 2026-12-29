@@ -1,0 +1,37 @@
+:root {
+  font:
+    14px "DM Sans Variable",
+    "Segoe UI",
+    sans-serif;
+  --bg: #111216;
+  --bar: #17181e;
+  --layer: #202229;
+  --high: #2c2e36;
+  --ink: #f6f7fb;
+  --mute: #a3a6b1;
+  --dim: #808490;
+  --accent: #9bb9a8;
+  --on: #10251f;
+  --danger: #d99594;
+  --radius: 10px;
+  --sm: 5px;
+  --gap: 16px;
+  --pad: 32px;
+  --gutter: 10px;
+  --subnav: 170px;
+  --live: #6fdd96;
+  --motion: 160ms ease-out;
+  color-scheme: dark;
+}
+:root.light {
+  --bg: #f6f7fa;
+  --bar: #eef0f4;
+  --layer: white;
+  --high: #dfe3e9;
+  --ink: #191a20;
+  --mute: #545967;
+  --dim: #656b78;
+  --danger: #ba2636;
+  color-scheme: light;
+}
+
