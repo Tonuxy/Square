@@ -2,16 +2,21 @@ Lime Studio Source Protection License (LSSPL) 1.0
 
 Copyright (c) 2026 Tonuxy
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to view, inspect, download, execute, and modify the Software for personal, private, and non-commercial use only.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and its associated documentation files (the "Software"), to view, inspect, download, execute, and modify the Software for personal, private, and non-commercial use only.
 
-Users may inspect the Software for security purposes, including checking for malware and vulnerabilities.
+Users may inspect the Software for security purposes, including checking for malware, vulnerabilities, and other security issues.
 
 The following actions are strictly prohibited without prior written permission from the copyright holder:
-- Redistributing or publishing the Software or modified versions.
-- Using the Software or its code in other projects.
-- Selling or commercially exploiting the Software.
-- Claiming the Software or its original code as your own.
 
-Modified versions and applications based on the Software must remain private and cannot be shared or distributed.
+- Redistributing, publishing, or sharing the Software or modified versions.
+- Using the Software or its source code in other projects.
+- Selling, sublicensing, or commercially exploiting the Software.
+- Claiming the Software or its original code as their own.
+- Copying, reproducing, or reusing the Software's unique designs, features, concepts, functionality, or overall application idea in other projects.
+- Creating publicly distributed applications or products based on the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE, TO THE EXTENT PERMITTED BY APPLICABLE LAW.
+Modified versions and applications based on the Software must remain private and cannot be shared, published, or distributed.
+
+All original code, designs, assets, documentation, and other materials remain the intellectual property of their respective copyright holders.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE, TO THE EXTENT PERMITTED BY APPLICABLE LAW.
